@@ -8,7 +8,7 @@ You can edit any of these on GitHub: open the file, press the pencil, make the c
 
 | To change | Edit |
 | --- | --- |
-| Clips (the shorts) | `content/shorts.js` |
+| Clips | `content/shorts.js` |
 | Songs | `content/songs.js` |
 | Shows | `content/shows.js` |
 | Bio, band members | `index.html` |
@@ -26,4 +26,4 @@ Open `index.html` in a browser. YouTube videos only play when the page is on the
 
 ## Still to replace
 
-The shorts, songs and shows in the lists are still placeholders.
+The songs and shows in the lists are still placeholders.
