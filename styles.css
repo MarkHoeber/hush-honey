@@ -99,10 +99,10 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 
 /* The band */
 .band { background: #fff; color: var(--navy); padding: 72px 0 80px; }
-.band .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; }
+.band .wrap { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 56px; }
 .band .wrap > * { flex: 1 1 340px; }
 .band p { margin: 22px 0; max-width: 56ch; font-size: 18px; }
-.photo { aspect-ratio: 4 / 3; border-radius: 10px; object-fit: cover; height: auto; background: var(--sky); }
+.photo { aspect-ratio: 8 / 3; border-radius: 10px; object-fit: cover; height: auto; background: var(--sky); }
 .members { max-width: 440px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(152px, 100%), 1fr)); gap: 18px 28px; border-top: 2px solid var(--navy); padding-top: 22px; line-height: 1.35; }
 .members strong { display: block; font-size: 19px; }
 
