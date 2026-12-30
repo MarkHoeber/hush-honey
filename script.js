@@ -114,37 +114,72 @@
   if (!upcoming.length) $("show-list").append(el("li", {}, "No shows on the calendar right now. Check back soon."));
   $("show-note").hidden = !upcoming.some((show) => show.sample);
 
-  // Booking form: sent through FormSubmit without leaving the page
-  const form = $("inquiry-form");
-  const send = form.querySelector("[type=submit]");
-  const address = form.action.split("/").pop();
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    if (send.disabled) return;
-    const fields = Object.fromEntries(new FormData(form));
-    $("inquiry-error").hidden = true;
-    send.disabled = true;
-    send.textContent = "Sending…";
-    try {
-      const reply = await fetch(`https://formsubmit.co/ajax/${address}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...fields, _replyto: fields.email, _subject: `Booking inquiry from ${fields.name}`, _template: "table" }),
-        signal: AbortSignal.timeout(20000),
-      });
-      const result = await reply.json();
-      if (!reply.ok || String(result.success) !== "true") throw new Error(result.message);
-      form.hidden = true;
-      $("inquiry-sent").hidden = false;
-      $("inquiry-sent").focus();
-    } catch (error) {
-      console.warn("The inquiry was not sent:", error.message);
-      $("inquiry-error").textContent = `Sorry, we couldn't confirm that your message was sent. Please try again, or email us at ${address}.`;
-      $("inquiry-error").hidden = false;
-      form.lastElementChild.scrollIntoView({ block: "nearest" });
-    } finally {
-      send.disabled = false;
-      send.textContent = "Inquire";
-    }
+  // Forms: sent through FormSubmit without leaving the page. `name` is the start of the ids in
+  // index.html, `extras` adds the email's subject, and `check` returns what is wrong, if anything.
+  const setUpForm = (name, { extras, failed, check = () => "" }) => {
+    const form = $(`${name}-form`);
+    const error = $(`${name}-error`);
+    const send = form.querySelector("[type=submit]");
+    const label = send.textContent;
+    const address = form.action.split("/").pop();
+    const showError = (message) => {
+      error.textContent = message;
+      error.hidden = !message;
+    };
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      if (send.disabled) return;
+      const problem = check(form);
+      showError(problem);
+      if (problem) return;
+      const fields = Object.fromEntries(new FormData(form));
+      send.disabled = true;
+      send.textContent = "Sending…";
+      try {
+        const reply = await fetch(`https://formsubmit.co/ajax/${address}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...fields, _replyto: fields.email, _template: "table", ...extras(fields) }),
+          signal: AbortSignal.timeout(20000),
+        });
+        const result = await reply.json();
+        if (!reply.ok || String(result.success) !== "true") throw new Error(result.message);
+        form.hidden = true;
+        $(`${name}-sent`).hidden = false;
+        $(`${name}-sent`).focus();
+      } catch (problem) {
+        console.warn(`The ${name} form was not sent:`, problem.message);
+        showError(`${failed} Please try again, or email us at ${address}.`);
+        send.scrollIntoView({ block: "nearest" });
+      } finally {
+        send.disabled = false;
+        send.textContent = label;
+      }
+    };
+  };
+
+  setUpForm("inquiry", {
+    extras: (fields) => ({ _subject: `Booking inquiry from ${fields.name}` }),
+    failed: "Sorry, we couldn't confirm that your message was sent.",
+  });
+
+  // Email list. Browsers accept addresses like "name@gmail", so also ask for a full domain.
+  const joinEmail = $("join-email");
+  $("join-form").noValidate = true;
+  setUpForm("join", {
+    extras: (fields) => ({ _subject: `Email list signup: ${fields.email}` }),
+    failed: "Sorry, we couldn't confirm your signup.",
+    check: () => {
+      const problem = !joinEmail.value.trim() ? "Please enter your email address."
+        : !joinEmail.validity.valid || !/\.[a-z0-9-]{2,}$/i.test(joinEmail.value.trim()) ? "Please enter a full email address, like name@example.com."
+        : "";
+      joinEmail.setAttribute("aria-invalid", String(Boolean(problem)));
+      if (problem) joinEmail.focus();
+      return problem;
+    },
+  });
+  joinEmail.oninput = () => {
+    joinEmail.removeAttribute("aria-invalid");
+    $("join-error").hidden = true;
   };
 }
