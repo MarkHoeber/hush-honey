@@ -97,17 +97,9 @@
   $("show-note").hidden = !upcoming.some((show) => show.sample);
 
   // Booking form: sent through FormSubmit without leaving the page
-  const dialog = $("inquiry");
   const form = $("inquiry-form");
   const send = form.querySelector("[type=submit]");
   const address = form.action.split("/").pop();
-  const showForm = (sent) => {
-    form.hidden = sent;
-    $("inquiry-sent").hidden = !sent;
-    $("inquiry-title").textContent = sent ? "Inquiry sent" : "Book Hush Honey";
-  };
-  $("inquire").onclick = () => { showForm(false); dialog.showModal(); };
-  $("inquiry-close").onclick = () => dialog.close();
   form.onsubmit = async (event) => {
     event.preventDefault();
     if (send.disabled) return;
@@ -124,9 +116,9 @@
       });
       const result = await reply.json();
       if (!reply.ok || String(result.success) !== "true") throw new Error(result.message);
-      form.reset();
-      showForm(true);
-      $("inquiry-title").focus();
+      form.hidden = true;
+      $("inquiry-sent").hidden = false;
+      $("inquiry-sent").focus();
     } catch (error) {
       console.warn("The inquiry was not sent:", error.message);
       $("inquiry-error").textContent = `Sorry, we couldn't confirm that your message was sent. Please try again, or email us at ${address}.`;
@@ -134,7 +126,7 @@
       form.lastElementChild.scrollIntoView({ block: "nearest" });
     } finally {
       send.disabled = false;
-      send.textContent = "Send";
+      send.textContent = "Inquire";
     }
   };
 }

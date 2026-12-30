@@ -109,20 +109,18 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 /* Booking */
 .booking { background: var(--honey); color: var(--navy); padding: 60px 0; }
 .booking :focus-visible { outline-color: var(--navy); }
-.booking .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.booking .wrap { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 32px 56px; }
 .booking p { margin-top: 12px; font-size: 18px; }
 .booking .button { background: var(--navy); border-color: var(--navy); color: #fff; padding: 14px 26px; font-size: 18px; }
 .booking .button:hover { background: var(--midnight); color: #fff; }
 
 /* The booking form */
 [hidden] { display: none !important; }
-html:has(dialog[open]) { overflow: hidden; }
-dialog { width: min(600px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 28px; border: 0; border-radius: 14px; background: #fff; color: var(--navy); }
-dialog::backdrop { background: rgb(6 18 63 / .75); }
-dialog h2 { padding-right: 52px; font-size: 32px; outline: none; }
-.booking dialog p { margin-top: 20px; }
-.close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--sky); }
-form { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px; }
+.booking .wrap > * { flex: 1 1 340px; }
+.booking .panel { flex-grow: 1.4; padding: 28px; border-radius: 14px; background: #fff; }
+#inquiry-sent { outline: none; }
+h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.1; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(max(200px, 40%), 100%), 1fr)); gap: 18px; }
 .wide { grid-column: 1 / -1; }
 label { font-size: 16px; font-weight: 600; }
 input, textarea { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 12px; border: 2px solid #5b78c9; border-radius: 6px; background: #fff; color: var(--navy); font: 16px/1.5 var(--body); }
