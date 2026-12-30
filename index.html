@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hush Honey</title>
-<meta name="description" content="Hush Honey, a blues band. Watch clips and full songs, see upcoming shows, and book the band.">
+<meta name="description" content="Hush Honey is a Boston-based blues and soul band. Watch clips and songs, see upcoming shows, and book the band.">
 <meta name="theme-color" content="#1747d1">
 <!-- YouTube refuses to play embedded videos without this -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -20,9 +20,9 @@
   <div class="wrap">
     <a class="name" href="#home">Hush Honey</a>
     <nav aria-label="Main">
-      <a href="#shorts">Shorts</a>
-      <a href="#songs">Songs</a>
+      <a href="#shorts">Highlights</a>
       <a href="#shows">Shows</a>
+      <a href="#songs">Songs</a>
       <a href="#band">Band</a>
       <a href="#booking">Booking</a>
     </nav>
@@ -35,10 +35,10 @@
   <div class="wrap">
     <div class="intro">
       <h1>Hush<br>Honey</h1>
-      <p>Watch us play, then come and hear the blues in the room.</p>
+      <p>We are Hush Honey, a Boston-based blues and soul band. We cover Albert King, Ruth Brown, Little Walter, Aretha Franklin, Howling Wolf, Magic Sam, and many more. Put on your dancing shoes and check us out.</p>
       <div class="buttons">
-        <a class="button honey" href="#shorts">Watch the shorts</a>
-        <a class="button" href="#shows">See the shows</a>
+        <a class="button honey" href="#shorts">Clips</a>
+        <a class="button" href="#shows">Upcoming shows</a>
       </div>
     </div>
     <img src="images/microphone.svg" width="560" height="600" alt="A vintage stage microphone with honey dripping down it">
@@ -48,17 +48,28 @@
 <!-- The clips come from content/shorts.js -->
 <section id="shorts" class="shorts">
   <div class="wrap heading">
-    <h2>Shorts</h2>
+    <h2>Highlights</h2>
     <p>Solos, soundchecks and other quick clips.</p>
   </div>
   <ul id="short-list"></ul>
+</section>
+
+<!-- The shows come from content/shows.js -->
+<section id="shows" class="shows">
+  <div class="wrap">
+    <div class="heading">
+      <h2>Shows</h2>
+      <p id="show-note" hidden>Sample dates, until ours go in.</p>
+    </div>
+    <ul id="show-list"></ul>
+  </div>
 </section>
 
 <!-- The songs come from content/songs.js -->
 <section id="songs" class="songs">
   <div class="wrap">
     <div class="heading">
-      <h2>Full songs</h2>
+      <h2>Songs</h2>
       <p>Start to finish, the way we play them live.</p>
     </div>
     <div class="columns">
@@ -71,17 +82,6 @@
       </div>
       <ul id="song-list"></ul>
     </div>
-  </div>
-</section>
-
-<!-- The shows come from content/shows.js -->
-<section id="shows" class="shows">
-  <div class="wrap">
-    <div class="heading">
-      <h2>Shows</h2>
-      <p id="show-note" hidden>Sample dates, until ours go in.</p>
-    </div>
-    <ul id="show-list"></ul>
   </div>
 </section>
 
@@ -110,7 +110,7 @@
       <p>Tell us the date, the place and the kind of night you have in mind.</p>
     </div>
     <!-- Change the address in both places -->
-    <a class="button" href="mailto:booking@example.com">booking@example.com</a>
+    <a class="button" href="mailto:hoeber.m.c@gmail.com">hoeber.m.c@gmail.com</a>
   </div>
 </section>
 
