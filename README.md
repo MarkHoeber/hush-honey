@@ -8,7 +8,7 @@ You can edit any of these on GitHub: open the file, press the pencil, make the c
 
 | To change | Edit |
 | --- | --- |
-| Highlights (the shorts) | `content/shorts.js` |
+| Clips (the shorts) | `content/shorts.js` |
 | Songs | `content/songs.js` |
 | Shows | `content/shows.js` |
 | Bio, band members | `index.html` |

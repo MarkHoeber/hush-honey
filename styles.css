@@ -47,7 +47,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .intro p { max-width: 520px; font-size: 20px; font-weight: 500; line-height: 1.45; }
 .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
 
-/* Highlights (the shorts) */
+/* Clips (the shorts) */
 .shorts { background: var(--sky); color: var(--navy); padding: 64px 0; }
 .shorts :focus-visible { outline-color: var(--navy); }
 .shorts h2 { font-size: clamp(48px, 7vw, 84px); }
