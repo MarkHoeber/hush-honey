@@ -8,8 +8,8 @@ You can edit any of these on GitHub: open the file, press the pencil, make the c
 
 | To change | Edit |
 | --- | --- |
-| Shorts | `content/shorts.js` |
-| Full songs | `content/songs.js` |
+| Highlights (the shorts) | `content/shorts.js` |
+| Songs | `content/songs.js` |
 | Shows | `content/shows.js` |
 | Bio, band members, booking email | `index.html` |
 | Band photo | Add `images/band.jpg`, then follow the note in `index.html` |
@@ -25,4 +25,4 @@ Open `index.html` in a browser. YouTube videos only play when the page is on the
 
 ## Before it goes live
 
-Everything in the lists is a placeholder, as are the bio, member names, band photo and booking email. Replace them first.
+Everything in the lists is a placeholder, as are the bio, member names and band photo. Replace them first.

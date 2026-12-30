@@ -1,4 +1,4 @@
-// FULL SONGS: the player and the list beside it.
+// SONGS: the player and the list beside it.
 //
 // To add one, copy a { ... }, line, change it, and save. The first song is the one the page opens on.
 // youtube: paste the video's link from YouTube, between the quotes.
