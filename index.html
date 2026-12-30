@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hush Honey</title>
+<meta name="description" content="Hush Honey, a blues band. Watch clips and full songs, see upcoming shows, and book the band.">
+<meta name="theme-color" content="#1747d1">
+<!-- YouTube refuses to play embedded videos without this -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#home">Hush Honey</a>
+    <nav aria-label="Main">
+      <a href="#shorts">Shorts</a>
+      <a href="#songs">Songs</a>
+      <a href="#shows">Shows</a>
+      <a href="#band">Band</a>
+      <a href="#booking">Booking</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Hush<br>Honey</h1>
+      <p>Watch us play, then come and hear the blues in the room.</p>
+      <div class="buttons">
+        <a class="button honey" href="#shorts">Watch the shorts</a>
+        <a class="button" href="#shows">See the shows</a>
+      </div>
+    </div>
+    <img src="images/microphone.svg" width="560" height="600" alt="A vintage stage microphone with honey dripping down it">
+  </div>
+</section>
+
+<!-- The clips come from content/shorts.js -->
+<section id="shorts" class="shorts">
+  <div class="wrap heading">
+    <h2>Shorts</h2>
+    <p>Solos, soundchecks and other quick clips.</p>
+  </div>
+  <ul id="short-list"></ul>
+</section>
+
+<!-- The songs come from content/songs.js -->
+<section id="songs" class="songs">
+  <div class="wrap">
+    <div class="heading">
+      <h2>Full songs</h2>
+      <p>Start to finish, the way we play them live.</p>
+    </div>
+    <div class="columns">
+      <div id="player">
+        <div id="screen" class="screen"></div>
+        <div aria-live="polite">
+          <p id="now-title" class="now"></p>
+          <p id="now-where"></p>
+        </div>
+      </div>
+      <ul id="song-list"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- The shows come from content/shows.js -->
+<section id="shows" class="shows">
+  <div class="wrap">
+    <div class="heading">
+      <h2>Shows</h2>
+      <p id="show-note" hidden>Sample dates, until ours go in.</p>
+    </div>
+    <ul id="show-list"></ul>
+  </div>
+</section>
+
+<section id="band" class="band">
+  <div class="wrap">
+    <!-- For a band photo: put band.jpg in the images folder, then replace the next line with
+         <img class="photo" src="images/band.jpg" alt="Hush Honey on stage"> -->
+    <div class="photo">Band photo</div>
+    <div>
+      <h2>The band</h2>
+      <p>Your short bio goes here: how Hush Honey got together, whose blues you grew up on, and what a night with you sounds like. Three or four sentences is plenty.</p>
+      <ul class="members">
+        <li><strong>Member name</strong> Vocals</li>
+        <li><strong>Member name</strong> Guitar</li>
+        <li><strong>Member name</strong> Bass</li>
+        <li><strong>Member name</strong> Drums</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="booking">
+  <div class="wrap">
+    <div>
+      <h2>Book Hush Honey</h2>
+      <p>Tell us the date, the place and the kind of night you have in mind.</p>
+    </div>
+    <!-- Change the address in both places -->
+    <a class="button" href="mailto:booking@example.com">booking@example.com</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Hush Honey</span>
+    <!-- Once you have a YouTube channel, add its link here:
+         <a href="https://www.youtube.com/@yourchannel">YouTube</a> -->
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
+
+<noscript><p class="noscript">The videos and shows on this page need JavaScript turned on.</p></noscript>
+
+<script src="content/shorts.js"></script>
+<script src="content/songs.js"></script>
+<script src="content/shows.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
