@@ -66,6 +66,31 @@
   </div>
 </section>
 
+<!-- Each signup is emailed to the address in the form's action, through FormSubmit.
+     The note above the booking form says how to change the address. -->
+<section id="email-list" class="email-list">
+  <div class="wrap">
+    <div>
+      <h2>Join our email list</h2>
+      <p>Hear about new shows and songs first.</p>
+    </div>
+    <div>
+      <form id="join-form" method="post" action="https://formsubmit.co/hoeber.m.c@gmail.com">
+        <label for="join-email">Your email</label>
+        <input id="join-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="join-error" required>
+        <button class="button" type="submit">Join email list</button>
+        <!-- Hidden from people. Spam robots fill it in, and their messages are dropped. -->
+        <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p id="join-error" class="form-error" role="alert" hidden></p>
+      </form>
+      <div id="join-sent" class="sent" tabindex="-1" hidden>
+        <h3>Thanks for joining</h3>
+        <p>We'll be in touch when there's news.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- The songs come from content/songs.js -->
 <section id="songs" class="songs">
   <div class="wrap">
@@ -125,10 +150,10 @@
         <label class="wide">Tell us about the event <textarea name="message" rows="4" maxlength="5000" required></textarea></label>
         <!-- Hidden from people. Spam robots fill it in, and their messages are dropped. -->
         <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p id="inquiry-error" class="wide" role="alert" hidden></p>
+        <p id="inquiry-error" class="form-error wide" role="alert" hidden></p>
         <button class="button wide" type="submit">Inquire</button>
       </form>
-      <div id="inquiry-sent" tabindex="-1" hidden>
+      <div id="inquiry-sent" class="sent" tabindex="-1" hidden>
         <h3>Inquiry sent</h3>
         <p>Thanks for getting in touch. We'll reply to your email address.</p>
       </div>
