@@ -95,4 +95,46 @@
   }
   if (!upcoming.length) $("show-list").append(el("li", {}, "No shows on the calendar right now. Check back soon."));
   $("show-note").hidden = !upcoming.some((show) => show.sample);
+
+  // Booking form: sent through FormSubmit without leaving the page
+  const dialog = $("inquiry");
+  const form = $("inquiry-form");
+  const send = form.querySelector("[type=submit]");
+  const address = form.action.split("/").pop();
+  const showForm = (sent) => {
+    form.hidden = sent;
+    $("inquiry-sent").hidden = !sent;
+    $("inquiry-title").textContent = sent ? "Inquiry sent" : "Book Hush Honey";
+  };
+  $("inquire").onclick = () => { showForm(false); dialog.showModal(); };
+  $("inquiry-close").onclick = () => dialog.close();
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (send.disabled) return;
+    const fields = Object.fromEntries(new FormData(form));
+    $("inquiry-error").hidden = true;
+    send.disabled = true;
+    send.textContent = "Sending…";
+    try {
+      const reply = await fetch(`https://formsubmit.co/ajax/${address}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...fields, _replyto: fields.email, _subject: `Booking inquiry from ${fields.name}`, _template: "table" }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await reply.json();
+      if (!reply.ok || String(result.success) !== "true") throw new Error(result.message);
+      form.reset();
+      showForm(true);
+      $("inquiry-title").focus();
+    } catch (error) {
+      console.warn("The inquiry was not sent:", error.message);
+      $("inquiry-error").textContent = `Sorry, we couldn't confirm that your message was sent. Please try again, or email us at ${address}.`;
+      $("inquiry-error").hidden = false;
+      form.lastElementChild.scrollIntoView({ block: "nearest" });
+    } finally {
+      send.disabled = false;
+      send.textContent = "Send";
+    }
+  };
 }
