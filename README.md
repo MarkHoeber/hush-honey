@@ -26,4 +26,4 @@ Open `index.html` in a browser. YouTube videos only play when the page is on the
 
 ## Before it goes live
 
-Everything in the lists is a placeholder, as are the bio, member names and band photo. Replace them first.
+Everything in the lists is a placeholder, as are the bio and band photo. Replace them first.
