@@ -26,8 +26,14 @@
       screen.replaceChildren(el("img", { src: drawing, alt: "" }), el("span", { className: "soon" }, soonText));
       return;
     }
-    const picture = el("img", { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: "", loading: "lazy" });
-    picture.onerror = () => { picture.onerror = null; picture.src = drawing; };
+    // YouTube's largest picture, else its standard one, else the drawing.
+    // For a picture it doesn't have, YouTube sends a tiny grey one, 120 wide.
+    const sources = [`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, drawing];
+    const picture = el("img", { alt: "", loading: "lazy" });
+    const next = () => { if (sources.length) picture.src = sources.shift(); };
+    picture.onerror = next;
+    picture.onload = () => { if (picture.naturalWidth === 120) next(); };
+    next();
     const button = el("button", { className: "play", type: "button", ariaLabel: `Play ${title}` });
     button.onclick = () => play(screen, title, id, () => showPicture(screen, { title, youtube }, drawing, soonText));
     screen.replaceChildren(picture, button);
@@ -49,9 +55,11 @@
 
   // Shorts
   SHORTS.forEach((short, i) => {
-    const screen = el("div", { className: "screen tall" });
-    showPicture(screen, short, `images/short-${(i % 5) + 1}.svg`, "Coming soon");
-    $("short-list").append(el("li", {}, screen, el("p", {}, short.title)));
+    const screen = el("div", { className: "screen" });
+    showPicture(screen, { ...short, title: short.title || `Hush Honey clip ${i + 1}` }, "images/stage.svg", "Coming soon");
+    const item = el("li", {}, screen);
+    if (short.title) item.append(el("p", {}, short.title));
+    $("short-list").append(item);
   });
   $("shorts").hidden = !SHORTS.length;
 
