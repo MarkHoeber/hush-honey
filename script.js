@@ -121,7 +121,7 @@
     const error = $(`${name}-error`);
     const send = form.querySelector("[type=submit]");
     const label = send.textContent;
-    const address = form.action.split("/").pop();
+    const code = form.action.split("/").pop();
     const showError = (message) => {
       error.textContent = message;
       error.hidden = !message;
@@ -136,7 +136,7 @@
       send.disabled = true;
       send.textContent = "Sending…";
       try {
-        const reply = await fetch(`https://formsubmit.co/ajax/${address}`, {
+        const reply = await fetch(`https://formsubmit.co/ajax/${code}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ ...fields, _replyto: fields.email, _template: "table", ...extras(fields) }),
@@ -149,7 +149,7 @@
         $(`${name}-sent`).focus();
       } catch (problem) {
         console.warn(`The ${name} form was not sent:`, problem.message);
-        showError(`${failed} Please try again, or email us at ${address}.`);
+        showError(`${failed} Please try again, or message us on Facebook.`);
         send.scrollIntoView({ block: "nearest" });
       } finally {
         send.disabled = false;
