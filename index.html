@@ -109,9 +109,30 @@
       <h2>Book Hush Honey</h2>
       <p>Tell us the date, the place and the kind of night you have in mind.</p>
     </div>
-    <!-- Change the address in both places -->
-    <a class="button" href="mailto:hoeber.m.c@gmail.com">hoeber.m.c@gmail.com</a>
+    <button id="inquire" class="button" type="button">Inquire</button>
   </div>
+
+  <!-- FormSubmit (formsubmit.co) emails each inquiry to the address in the form's action.
+       To change the address, change it there. The new address then has to be confirmed once:
+       send a test from the live site and press the link in the email FormSubmit sends. -->
+  <dialog id="inquiry" aria-labelledby="inquiry-title">
+    <button id="inquiry-close" class="close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+    <h2 id="inquiry-title" tabindex="-1">Book Hush Honey</h2>
+    <form id="inquiry-form" method="post" action="https://formsubmit.co/hoeber.m.c@gmail.com">
+      <label>Your name <input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Your email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label>Event date (optional) <input name="event_date" type="date"></label>
+      <label>Place (optional) <input name="place" maxlength="200"></label>
+      <label class="wide">Tell us about the event <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+      <!-- Hidden from people. Spam robots fill it in, and their messages are dropped. -->
+      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="inquiry-error" class="wide" role="alert" hidden></p>
+      <button class="button wide" type="submit">Send</button>
+    </form>
+    <p id="inquiry-sent" hidden>Thanks for your inquiry. It's on its way to the band, and we'll reply to your email address.</p>
+  </dialog>
 </section>
 
 </main>

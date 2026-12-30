@@ -11,7 +11,8 @@ You can edit any of these on GitHub: open the file, press the pencil, make the c
 | Highlights (the shorts) | `content/shorts.js` |
 | Songs | `content/songs.js` |
 | Shows | `content/shows.js` |
-| Bio, band members, booking email | `index.html` |
+| Bio, band members | `index.html` |
+| Where booking inquiries go | The form's `action` in `index.html` (see the note above it) |
 | Band photo | Add `images/band.jpg`, then follow the note in `index.html` |
 | Colors and type | `styles.css` |
 
