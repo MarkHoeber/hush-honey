@@ -37,6 +37,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight: 600; }
 @media (max-width: 480px) { nav { gap: 0 12px; font-size: 15px; } }
 
+/* Icon links, at the top and bottom of the page */
+.social { display: flex; margin: 0 -10px; }
+.social > * { display: grid; place-items: center; width: 44px; height: 44px; }
+.social a:hover { color: var(--honey); }
+.social svg { width: 24px; height: 24px; fill: currentColor; }
+.top nav { margin-left: auto; }
+@media (max-width: 760px) { .top nav { order: 1; flex-basis: 100%; margin-left: 0; } }
+
 /* Opening banner */
 .hero { background: var(--cobalt); overflow: hidden; }
 .hero .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; }
