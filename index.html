@@ -66,7 +66,7 @@
   </div>
 </section>
 
-<!-- Each signup is emailed to the address in the form's action, through FormSubmit.
+<!-- Each signup is emailed to the band through FormSubmit.
      The note above the booking form says how to change the address. -->
 <section id="email-list" class="email-list">
   <div class="wrap">
@@ -75,7 +75,7 @@
       <p>Hear about new shows and songs first.</p>
     </div>
     <div>
-      <form id="join-form" method="post" action="https://formsubmit.co/hoeber.m.c@gmail.com">
+      <form id="join-form" method="post" action="https://formsubmit.co/8af3f9e90dc65bc60c6b55dae6e5021f">
         <label for="join-email">Your email</label>
         <input id="join-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="join-error" required>
         <button class="button" type="submit">Join email list</button>
@@ -138,11 +138,13 @@
       <h2>Book Hush Honey</h2>
       <p>Tell us the date, the place and the kind of night you have in mind.</p>
     </div>
-    <!-- FormSubmit (formsubmit.co) emails each inquiry to the address in the form's action.
-         To change the address, change it there. The new address then has to be confirmed once:
-         send a test from the live site and press the link in the email FormSubmit sends. -->
+    <!-- FormSubmit (formsubmit.co) emails each inquiry to the band. The code at the end of the
+         form's action stands for our email address, so that spam robots can't collect it here.
+         To change the address: put the new address in place of the code, send a test from the
+         live site, and press the link in the email FormSubmit sends. That email also has the
+         new code. Put it in both forms, in place of the address. -->
     <div class="panel">
-      <form id="inquiry-form" method="post" action="https://formsubmit.co/hoeber.m.c@gmail.com">
+      <form id="inquiry-form" method="post" action="https://formsubmit.co/8af3f9e90dc65bc60c6b55dae6e5021f">
         <label>Your name <input name="name" autocomplete="name" maxlength="100" required></label>
         <label>Your email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
         <label>Event date (optional) <input name="event_date" type="date"></label>
