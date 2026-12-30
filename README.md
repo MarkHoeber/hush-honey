@@ -13,7 +13,7 @@ You can edit any of these on GitHub: open the file, press the pencil, make the c
 | Shows | `content/shows.js` |
 | Bio, band members | `index.html` |
 | Where booking inquiries go | The form's `action` in `index.html` (see the note above it) |
-| Band photo | Add `images/band.jpg`, then follow the note in `index.html` |
+| Band photo | Replace `images/band.jpg` |
 | Colors and type | `styles.css` |
 
 Each list file starts with a short guide. To add an entry, copy a line and change it. Paste YouTube links as they are.
@@ -24,6 +24,6 @@ Shows disappear by themselves the day after they happen.
 
 Open `index.html` in a browser. YouTube videos only play when the page is on the web, or served locally with `python3 -m http.server`.
 
-## Before it goes live
+## Still to replace
 
-Everything in the lists is a placeholder, as is the band photo. Replace them first.
+The shorts, songs and shows in the lists are still placeholders.
