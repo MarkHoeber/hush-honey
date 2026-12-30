@@ -39,8 +39,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 
 /* Icon links, at the top and bottom of the page */
 .social { display: flex; margin: 0 -10px; }
-.social:empty { display: none; }
-.social a { display: grid; place-items: center; width: 44px; height: 44px; }
+.social > * { display: grid; place-items: center; width: 44px; height: 44px; }
 .social a:hover { color: var(--honey); }
 .social svg { width: 24px; height: 24px; fill: currentColor; }
 .top nav { margin-left: auto; }

@@ -25,9 +25,11 @@
   };
   for (const place of document.querySelectorAll(".social")) {
     for (const [name, address] of Object.entries(LINKS)) {
-      if (!address.trim() || !icons[name]) continue;
-      const link = el("a", { href: address.trim(), title: name });
-      link.setAttribute("aria-label", `Hush Honey on ${name}`);
+      const url = address.trim();
+      // Without an address, the icon shows but isn't a link
+      const link = url ? el("a", { href: url, title: name }) : el("span", { title: `${name} (coming soon)` });
+      if (!url) link.setAttribute("role", "img");
+      link.setAttribute("aria-label", url ? `Hush Honey on ${name}` : `${name}, coming soon`);
       link.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
       place.append(link);
     }
