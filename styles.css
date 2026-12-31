@@ -55,12 +55,11 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .intro p { max-width: 520px; font-size: 20px; font-weight: 500; line-height: 1.45; }
 .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
 
-/* Clips (the shorts) */
+/* Tastes (the shorts) */
 .shorts { background: var(--sky); color: var(--navy); padding: 64px 0; }
 .shorts :focus-visible { outline-color: var(--navy); }
 .shorts h2 { font-size: clamp(62px, 9.1vw, 109px); }
 .shorts .heading { margin-bottom: 32px; }
-.shorts .heading p { font-size: 20px; font-weight: 500; }
 #short-list { position: relative; display: flex; gap: 24px; overflow-x: auto; padding: 6px var(--gutter) 16px; scroll-padding-left: var(--gutter); scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--cobalt) transparent; }
 #short-list li { flex: 0 0 min(300px, 74vw); scroll-snap-align: start; }
 #short-list p { margin-top: 12px; font-size: 20px; font-weight: 700; line-height: 1.3; }
