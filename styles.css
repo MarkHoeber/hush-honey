@@ -136,7 +136,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .members { max-width: 500px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(214px, 100%), 1fr)); gap: 16px 24px; border-top: 2px solid var(--navy); padding-top: 22px; line-height: 1.35; }
 .members li { display: flex; align-items: center; gap: 12px; }
 .members img { flex: none; width: 52px; height: 52px; }
-.members strong { display: block; font-size: 19px; }
+.members strong { font-size: 19px; }
 
 /* Booking */
 .booking { background: var(--honey); color: var(--navy); padding: 60px 0; }
