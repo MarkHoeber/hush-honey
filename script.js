@@ -44,8 +44,12 @@
       screen.replaceChildren(el("img", { src: drawing, alt: "" }), el("span", { className: "soon" }, soonText));
       return;
     }
-    const picture = el("img", { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: "", loading: "lazy" });
-    picture.onerror = () => { picture.onerror = null; picture.src = drawing; };
+    // Shorts have a tall picture of their own. If YouTube lacks one picture, try the next.
+    const sources = [`https://i.ytimg.com/vi/${id}/hqdefault.jpg`, drawing];
+    if (screen.classList.contains("tall")) sources.unshift(`https://i.ytimg.com/vi/${id}/oardefault.jpg`);
+    const picture = el("img", { alt: "", loading: "lazy" });
+    picture.onerror = () => { if (sources.length) picture.src = sources.shift(); };
+    picture.onerror();
     const button = el("button", { className: "play", type: "button", ariaLabel: `Play ${title}` });
     button.onclick = () => play(screen, title, id, () => showPicture(screen, { title, youtube }, drawing, soonText));
     screen.replaceChildren(picture, button);

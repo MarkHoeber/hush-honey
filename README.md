@@ -27,4 +27,4 @@ Open `index.html` in a browser. YouTube videos only play when the page is on the
 
 ## Still to replace
 
-The shorts, songs and shows in the lists are still placeholders.
+The songs and shows in the lists are still placeholders.

@@ -5,9 +5,6 @@
 //          While it is empty, the clip shows a drawing and "Coming soon".
 
 const SHORTS = [
-  { title: "Clip title one",   youtube: "" },
-  { title: "Clip title two",   youtube: "" },
-  { title: "Clip title three", youtube: "" },
-  { title: "Clip title four",  youtube: "" },
-  { title: "Clip title five",  youtube: "" },
+  { title: "I Can Tell", youtube: "https://www.youtube.com/shorts/MW99Id9EbUc" },
+  { title: "I Can Tell - Joe's Solo", youtube: "https://www.youtube.com/shorts/-vQdbHSgskM" },
 ];
