@@ -100,7 +100,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .songs { background: var(--navy); padding: 56px 0 64px; }
 .songs h2 { font-size: clamp(36px, 3.9vw, 47px); }
 .songs h2 img { display: inline-block; width: auto; height: 1.9em; margin: -.6em 0 -.2em .06em; vertical-align: -.32em; }
-.songs .heading p, #now-where { color: #dfe9ff; }
+#now-where { color: #dfe9ff; }
 .columns { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; }
 .columns > * { flex: 1 1 400px; }
 .now { margin-top: 16px; font-size: 22px; font-weight: 700; line-height: 1.35; }
