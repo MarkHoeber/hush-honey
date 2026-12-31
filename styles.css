@@ -129,6 +129,8 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .band .wrap { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 56px; }
 .band .wrap > * { flex: 1 1 340px; }
 .band .wrap > .photo { flex: 1.5 1 420px; min-width: min(420px, 100%); }
+.band h2 { white-space: nowrap; }
+.band h2 img { display: inline-block; width: auto; height: 1.9em; margin: -.6em 0 -.3em .06em; vertical-align: -.42em; }
 .band p { margin: 22px 0; max-width: 56ch; font-size: 18px; }
 .photo { aspect-ratio: 2 / 1; border-radius: 10px; object-fit: cover; height: auto; background: var(--sky); }
 .members { max-width: 440px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(152px, 100%), 1fr)); gap: 18px 28px; border-top: 2px solid var(--navy); padding-top: 22px; line-height: 1.35; }
