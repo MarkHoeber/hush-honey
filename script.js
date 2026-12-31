@@ -116,7 +116,6 @@
     $("show-list").append(row);
   }
   if (!upcoming.length) $("show-list").append(el("li", {}, "No shows on the calendar right now. Check back soon."));
-  $("show-note").hidden = !upcoming.some((show) => show.sample);
 
   // Forms: sent through FormSubmit without leaving the page. `name` is the start of the ids in
   // index.html, `extras` adds the email's subject, and `check` returns what is wrong, if anything.
