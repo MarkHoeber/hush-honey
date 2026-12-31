@@ -1,4 +1,4 @@
-// SHORTS: the big row of tall clips under "Clips" at the top of the page.
+// SHORTS: the big row of tall clips under "Tastes" at the top of the page.
 //
 // To add one, copy a { ... }, line, change it, and save. The first one listed shows first.
 // youtube: paste the video's link from YouTube, between the quotes.
