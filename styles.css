@@ -48,9 +48,9 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .hero { background: var(--cobalt); overflow: hidden; }
 .hero .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; }
 .hero .wrap > * { flex: 1 1 340px; }
-.hero .wrap > #reel { flex-grow: 1.35; margin: 40px 0; }
+.hero .wrap > #reel { flex-grow: 3.4; margin: 40px 0; }
 .intro { padding: 40px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
-.intro h1 { font-size: clamp(84px, 13vw, 172px); line-height: .92; position: relative; isolation: isolate; }
+.intro h1 { font-size: clamp(76px, 11vw, 144px); line-height: .92; position: relative; isolation: isolate; }
 /* Level with the middle of "Hush" */
 .intro h1 img { position: absolute; z-index: -1; left: 2.1em; top: -.03em; width: .8em; max-width: none; height: auto; }
 .intro p { max-width: 520px; font-size: 20px; font-weight: 500; line-height: 1.45; }
