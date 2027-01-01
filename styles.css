@@ -11,7 +11,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--navy); color: #fff; font: 17px/1.55 var(--body); overflow-x: clip; }
 h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.05; }
 h2 { font-size: clamp(44px, 5.2vw, 62px); }
@@ -28,13 +28,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .button:hover { background: #fff; color: var(--navy); }
 .honey { background: var(--honey); border-color: var(--honey); color: var(--navy); }
 
-/* Top bar */
-.top { background: var(--cobalt); }
+/* Top bar: stays in view while the page scrolls */
+.top { background: var(--cobalt); position: sticky; top: 0; z-index: 10; transition: box-shadow .2s; }
+.top.stuck { box-shadow: 0 2px 14px rgb(6 18 63 / .45); }
 .top .wrap { padding-block: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; line-height: 44px; }
 .top a { text-decoration: none; }
 .top a:hover { text-decoration: underline; }
 nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight: 600; }
 @media (max-width: 480px) { nav { gap: 0 12px; font-size: 15px; } }
+@media (max-width: 345px) { nav { gap: 0 8px; font-size: 14px; } }
 
 /* Icon links, at the top and bottom of the page */
 .social { display: flex; margin: 0 -10px; }
@@ -42,7 +44,13 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .social a:hover { color: var(--honey); }
 .social svg { width: 24px; height: 24px; fill: currentColor; }
 .top nav { margin-left: auto; }
-@media (max-width: 760px) { .top nav { flex-basis: 100%; margin-left: 0; } }
+/* On phones the icons scroll away and only the menu row stays */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 52px; }
+  .top { top: -53px; }
+  .top .wrap { padding-block: 12px 6px; gap: 0; }
+  .top nav { order: 1; flex-basis: 100%; margin-left: 0; }
+}
 
 /* Opening banner */
 .hero { background: var(--cobalt); overflow: hidden; }
