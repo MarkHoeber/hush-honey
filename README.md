@@ -8,6 +8,7 @@ You can edit any of these on GitHub: open the file, press the pencil, make the c
 
 | To change | Edit |
 | --- | --- |
+| The video at the top | the YouTube link beside `id="reel"` in `index.html` |
 | Tastes (the shorts) | `content/shorts.js` |
 | Songs | `content/songs.js` |
 | Shows | `content/shows.js` |
