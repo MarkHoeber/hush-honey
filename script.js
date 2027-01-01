@@ -45,10 +45,12 @@
       return;
     }
     // Shorts have a tall picture of their own. If YouTube lacks one picture, try the next.
+    // A missing one can arrive as a grey stand-in, 120 pixels wide.
     const sources = [`https://i.ytimg.com/vi/${id}/hqdefault.jpg`, drawing];
-    if (screen.classList.contains("tall")) sources.unshift(`https://i.ytimg.com/vi/${id}/oardefault.jpg`);
+    sources.unshift(`https://i.ytimg.com/vi/${id}/${screen.classList.contains("tall") ? "oardefault" : "maxresdefault"}.jpg`);
     const picture = el("img", { alt: "", loading: "lazy" });
     picture.onerror = () => { if (sources.length) picture.src = sources.shift(); };
+    picture.onload = () => { if (picture.naturalWidth === 120) picture.onerror(); };
     picture.onerror();
     const button = el("button", { className: "play", type: "button", ariaLabel: `Play ${title}` });
     button.onclick = () => play(screen, title, id, () => showPicture(screen, { title, youtube }, drawing, soonText));
@@ -68,6 +70,9 @@
     screen.replaceChildren(player);
     player.focus({ preventScroll: true });
   };
+
+  // The video in the opening banner
+  showPicture($("reel"), $("reel").dataset, "images/stage.svg", "Video coming soon");
 
   // Shorts
   SHORTS.forEach((short, i) => {
