@@ -63,8 +63,8 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .shorts h2 img { display: inline-block; width: auto; height: 1.3em; margin: -.4em 0 -.2em .04em; vertical-align: -.16em; }
 .shorts .heading { margin-bottom: 32px; }
 #short-list { position: relative; display: flex; gap: 24px; overflow-x: auto; padding: 6px var(--gutter) 16px; scroll-padding-left: var(--gutter); scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--cobalt) transparent; }
-#short-list li { flex: 0 0 min(300px, 74vw); scroll-snap-align: start; }
-#short-list p { margin-top: 12px; font-size: 20px; font-weight: 700; line-height: 1.3; }
+#short-list li { flex: 0 0 min(240px, 60vw); scroll-snap-align: start; }
+#short-list p { margin-top: 12px; font-size: 18px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
 
 /* A video frame: a picture with a play button, replaced by the YouTube player when pressed */
 .screen { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--midnight); }
