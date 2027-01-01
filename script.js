@@ -71,6 +71,12 @@
     player.focus({ preventScroll: true });
   };
 
+  // A shadow under the top bar once the page has scrolled
+  const topBar = document.querySelector(".top");
+  const shade = () => topBar.classList.toggle("stuck", scrollY > 10);
+  addEventListener("scroll", shade, { passive: true });
+  shade();
+
   // The video in the opening banner
   showPicture($("reel"), $("reel").dataset, "images/stage.svg", "Video coming soon");
 
