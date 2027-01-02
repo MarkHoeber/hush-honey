@@ -5,6 +5,6 @@
 
 const LINKS = {
   Facebook: "https://www.facebook.com/profile.php?id=61567471231002",
-  Instagram: "",
+  Instagram: "https://www.instagram.com/hushhoney749/",
   YouTube: "https://www.youtube.com/@HushHoneyMusic",
 };
