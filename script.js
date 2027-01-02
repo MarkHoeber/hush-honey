@@ -27,9 +27,9 @@
     for (const [name, address] of Object.entries(LINKS)) {
       const url = address.trim();
       // Without an address, the icon shows but isn't a link
-      const link = url ? el("a", { href: url, title: name }) : el("span", { title: `${name} (coming soon)` });
+      const link = url ? el("a", { href: url, title: name, target: "_blank", rel: "noopener" }) : el("span", { title: `${name} (coming soon)` });
       if (!url) link.setAttribute("role", "img");
-      link.setAttribute("aria-label", url ? `Hush Honey on ${name}` : `${name}, coming soon`);
+      link.setAttribute("aria-label", url ? `Hush Honey on ${name} (opens in a new tab)` : `${name}, coming soon`);
       link.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
       place.append(link);
     }
