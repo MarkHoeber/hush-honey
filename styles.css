@@ -131,7 +131,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .shows { background: var(--cobalt); padding: 72px 0 80px; }
 #show-list { margin-top: 32px; border-top: 2px solid #fff; }
 #show-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding: 22px 0; border-bottom: 1px solid #8fb1ff; }
-#shows h2 img { display: inline-block; width: auto; height: 1.9em; margin: -.6em 0 -.2em .06em; vertical-align: -.24em; }
+#shows h2 img { display: inline-block; width: auto; height: 2em; margin: -.6em 0 -.2em .06em; vertical-align: -.24em; }
 #show-list time { flex: 0 0 250px; font-family: var(--display); font-size: 39px; line-height: 1.1; white-space: nowrap; }
 .place { flex: 1 1 260px; line-height: 1.4; }
 .place strong { display: block; font-size: 21px; }
