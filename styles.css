@@ -100,7 +100,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .email-list .wrap > * { flex: 1 1 340px; }
 .email-list h2 { font-size: clamp(36px, 3.9vw, 47px); white-space: nowrap; }
 @media (max-width: 480px) { .email-list h2 { font-size: min(36px, 8.4vw); } }
-.email-list h2 img { display: inline-block; width: auto; height: 1.7em; margin: -.5em 0 -.3em .06em; vertical-align: -.4em; }
+.email-list h2 img { display: inline-block; width: auto; height: 1.7em; margin: -.6em 0 -.3em .06em; vertical-align: 0; }
 .email-list p { margin-top: 10px; font-size: 18px; }
 #join-form { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 #join-form label, #join-form .form-error { flex: 1 0 100%; }
