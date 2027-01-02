@@ -36,7 +36,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top a:hover { text-decoration: underline; }
 nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight: 600; }
 @media (max-width: 480px) { nav { gap: 0 12px; font-size: 15px; } }
-@media (max-width: 345px) { nav { gap: 0 8px; font-size: 14px; } }
+@media (max-width: 380px) { nav { gap: 0 8px; font-size: 14px; } }
+@media (max-width: 359px) { nav { gap: 0 6px; font-size: 13px; } }
 
 /* Icon links, at the top and bottom of the page */
 .social { display: flex; margin: 0 -10px; }
@@ -44,13 +45,18 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .social a:hover { color: var(--honey); }
 .social svg { width: 24px; height: 24px; fill: currentColor; }
 .top nav { margin-left: auto; }
+.logo img { width: auto; height: 60px; margin: -8px 0; filter: drop-shadow(0 0 5px rgb(188 210 255 / .5)); }
 /* On phones the icons scroll away and only the menu row stays */
 @media (max-width: 760px) {
   html { scroll-padding-top: 52px; }
   .top { top: -53px; }
   .top .wrap { padding-block: 12px 6px; gap: 0; }
-  .top nav { order: 1; flex-basis: 100%; margin-left: 0; }
+  .top .social { order: -1; flex: 0 0 calc(100% + 20px); }
+  .top .wrap { justify-content: flex-start; column-gap: 12px; }
+  .top nav { margin-left: 0; }
+  .logo img { height: 44px; margin: 0; }
 }
+@media (max-width: 359px) { .top .wrap { column-gap: 6px; } }
 
 /* Opening banner */
 .hero { background: var(--cobalt); overflow: hidden; }
@@ -58,9 +64,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; font-weight:
 .hero .wrap > * { flex: 1 1 340px; }
 .hero .wrap > #reel { flex-grow: 3.4; margin: 40px 0; }
 .intro { padding: 40px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
-.intro h1 { font-size: clamp(76px, 11vw, 144px); line-height: .92; position: relative; isolation: isolate; }
-/* Level with the middle of "Hush" */
-.intro h1 img { position: absolute; z-index: -1; left: 2.1em; top: -.03em; width: .8em; max-width: none; height: auto; }
+.intro h1 { font-size: clamp(76px, 11vw, 144px); line-height: .92; }
 .intro p { max-width: 520px; font-size: 20px; font-weight: 500; line-height: 1.45; }
 .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
 
